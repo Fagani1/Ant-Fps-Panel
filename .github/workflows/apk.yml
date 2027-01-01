@@ -12,6 +12,7 @@ jobs:
       - run: |
           unzip -o "*.zip" -d src
           cd "$(dirname "$(find src -name settings.gradle | head -n 1)")"
+          sed -i 's/as Process$/as java.lang.Process/' app/src/main/java/az/fps/panel/OverlayService.kt
           gradle assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/AntFpsPanel.apk"
       - uses: actions/upload-artifact@v4
