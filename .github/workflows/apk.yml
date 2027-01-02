@@ -10,10 +10,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
       - run: |
-          unzip -o "*.zip" -d src
-          cd "$(dirname "$(find src -name settings.gradle | head -n 1)")"
-          sed -i 's/as Process$/as java.lang.Process/' app/src/main/java/az/fps/panel/OverlayService.kt
+          unzip -o "Ant*Game*Turbo.zip" -d src
+          cd src/FpsPanel
           gradle assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/AntFpsPanel.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/AntGameTurbo.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: Ant-Fps-Panel, path: AntFpsPanel.apk }
+        with: { name: Ant-Game-Turbo, path: AntGameTurbo.apk }
